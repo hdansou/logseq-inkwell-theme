@@ -148,7 +148,12 @@ export const TEXT_PAIRS = [
   ['accent', 'surface'], ['accent', 'float'],  // today in the date picker, cloze
   ['on-tint', 'tint'],                          // primary buttons, Decision callout
   ['label', 'hl-pink'],                         // pink block background
+  ['label-2', 'fill', 'surface'],               // code comments, quotes, tags, links
 ]
+
+// Code tokens that core's CodeMirror themes (solarized, lsradix) paint in a grey too faint for the code background:
+// token class -> the palette token the theme gives it.
+export const CODE_TOKENS = { comment: 'label-2', quote: 'label-2', tag: 'label-2', link: 'label-2', header: 'label', variable: 'label' }
 
 // Icon colours need WCAG 3:1 (non-text) on the page and on their callout fill.
 // Red (CAUTION icon, 2.95:1 on its fill in light mode) is tracked as T29.

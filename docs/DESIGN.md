@@ -56,6 +56,17 @@ The left sidebar's background is `--left-sidebar-bg-color`, which core defines o
 - **Tabler comes before the Nerd Font.** The two share code points in U+EA01–U+F8FF; there, the tabler icon is shown.
 - URLs are pinned to a version; the tests reject unpinned URLs and other hosts.
 
+## Code blocks
+
+Core colours code with one of two CodeMirror themes: `solarized` with the default accent, `lsradix` with any other. Both pick greys for their own backgrounds; on `--ink-fill` those fall to 1.0–2.6:1. The theme sets:
+
+| Token | Colour |
+|---|---|
+| plain text, `cm-header`, `cm-variable` | `--ink-label` |
+| `cm-comment`, `cm-quote`, `cm-tag`, `cm-link` | `--ink-label-2` |
+
+The hues (keywords, strings, numbers…) are core's.
+
 ## Block layout
 
 Core stacks a block's title above its tag chips whenever the block is narrower than 600px (`@container` in core `block.css`), which hits hover previews, the right sidebar and nested blocks. Inkwell keeps them side by side down to 360px and stacks below that.

@@ -5,7 +5,7 @@ import path from 'node:path'
 import {
   ROOT, read, rules, declarations, ruleFor, isChannels, tokensUsed, contrast, luminance,
   MAPPING_SELECTOR, LIGHT_SELECTOR, DARK_SELECTOR,
-  SHUI_TOKENS, LX_VARS, LS_VARS, DEAD_SELECTORS, IMPORTANT_ALLOWED, TABLE_LIST_INLINE_STYLED, CORE_HOVER_OVERRIDES, RATING_COLOURS, TEXT_PAIRS, over, ICON_COLOURS, hue,
+  SHUI_TOKENS, LX_VARS, LS_VARS, DEAD_SELECTORS, IMPORTANT_ALLOWED, TABLE_LIST_INLINE_STYLED, CORE_HOVER_OVERRIDES, RATING_COLOURS, TEXT_PAIRS, CODE_TOKENS, over, ICON_COLOURS, hue,
 } from './_lib.mjs'
 import { variants, buildVariant, themeEntries, themePath, checkMeta } from '../build.mjs'
 
@@ -132,6 +132,15 @@ describe('src/base.css', () => {
       const body = ruleFor(base, '.CodeMirror, pre, code, :not(pre) > code')?.body ?? ''
       assert.match(body, /letter-spacing:\s*0;/)
       assert.match(body, /font-variant-ligatures:\s*contextual/)
+    })
+
+    test('code text and the grey syntax tokens use palette colours, above core\'s CodeMirror themes (0,2,0)', () => {
+      assert.match(ruleFor(base, '.CodeMirror .CodeMirror-lines')?.body ?? '', /color:\s*var\(--ink-label\);/)
+      for (const [token, ink] of Object.entries(CODE_TOKENS)) {
+        const rule = rules(base).find((r) => r.selector.split(',').map((s) => s.trim()).includes(`.CodeMirror span.cm-${token}`))
+        assert.ok(rule, `no rule for .CodeMirror span.cm-${token}`)
+        assert.match(rule.body, new RegExp(`color:\\s*var\\(--ink-${ink}\\);`), `cm-${token} is not --ink-${ink}`)
+      }
     })
 
     test('every declared face is in a stack', () => {

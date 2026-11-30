@@ -4,6 +4,10 @@ All notable changes to this theme. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Fixed
+
+- Code blocks: comments, plain text, markdown headings, quotes, tags and links were too faint to read (comments 2.6:1 in dark mode; headings 1.0:1 under an accent colour). They now use the palette's text colours, at least 4.5:1 in both modes.
+
 ## [1.1.0] - 2026-10-05
 
 ### Added
