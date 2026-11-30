@@ -4,6 +4,8 @@ All notable changes to this theme. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-29
+
 ### Fixed
 
 - Code blocks: comments, plain text, markdown headings, quotes, tags and links were too faint to read (comments 2.6:1 in dark mode; headings 1.0:1 under an accent colour). They now use the palette's text colours, at least 4.5:1 in both modes.
@@ -46,6 +48,7 @@ All notable changes to this theme. Format: [Keep a Changelog](https://keepachang
 - Screenshots from the desktop app in the README and the release zip: typography and tasks, tables (light and dark), properties and callouts (light).
 - Theme-Lab human test graph (`npm run lab [-- --variant <id>]`, `npm run lab:feedback`).
 
-[Unreleased]: https://github.com/hdansou/logseq-inkwell-theme/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/hdansou/logseq-inkwell-theme/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/hdansou/logseq-inkwell-theme/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/hdansou/logseq-inkwell-theme/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/hdansou/logseq-inkwell-theme/releases/tag/v1.0.0
