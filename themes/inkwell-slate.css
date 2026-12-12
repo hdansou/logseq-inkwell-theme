@@ -307,9 +307,14 @@ html[data-theme] .cp__themes-installed .it:hover, html[data-theme] .cp__themes-i
    :fixed-item-height 33 (views.cljs) react-virtuoso never measures rows and writes the scroller height inline as
    rows x 33px. Taller rows (wrapped titles, url cover images) then overflow into the table's own scroll box and under
    the absolute "+ New" footer. Sizing the scroller and its viewport to their content fixes that; rows the list has
-   not rendered still count 33px each, which keeps its window maths consistent. */
+   not rendered still count 33px each, which keeps its window maths consistent.
+   Width (2.0.4): core sizes the absolute viewport to its columns (`width: auto` on an absolute box is shrink-to-fit) and
+   .ls-table-rows scrolls it sideways. In flow, `width: auto` would be the container width and clip the columns, so the
+   viewport takes max-content; contain: inline-size keeps that width out of the page layout. Without it the table grew
+   to the full column width, the page scrolled sideways instead of the table, and the view toolbar slid with it. */
+.ls-table .ls-table-rows { contain: inline-size; }
 .ls-table .ls-table-rows [data-virtuoso-scroller] { height: auto !important; }
-.ls-table .ls-table-rows [data-viewport-type] { position: relative !important; height: auto !important; }
+.ls-table .ls-table-rows [data-viewport-type] { position: relative !important; height: auto !important; width: max-content !important; }
 .ls-table .ls-table-rows div[data-index], .ls-table .ls-table-rows div[data-item-index] { height: auto; min-height: 33px; max-height: none; }
 /* row separators: core draws a 1px border-bottom. Grown rows have fractional heights (wrapped text, images), and under
    app zoom the border can snap to nothing or under the next row's opaque background, so a separator goes missing.

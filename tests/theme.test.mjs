@@ -101,6 +101,14 @@ describe('src/base.css', () => {
     assert.match(body(TABLE_LIST_INLINE_STYLED[1]), /height:\s*auto\s*!important/)
   })
 
+  test('the table scrolls sideways inside its own box, not the page (2.0.4: an in-flow viewport widened the page)', () => {
+    const body = (sel) => rules(base).find((r) => r.selector === sel)?.body ?? ''
+    // in flow, width:auto would be the container width and clip the columns; size it to the columns like core's absolute box
+    assert.match(body(TABLE_LIST_INLINE_STYLED[1]), /width:\s*max-content\s*!important/)
+    // and keep that width out of the page layout, so .ls-table-rows scrolls it
+    assert.match(body('.ls-table .ls-table-rows'), /contain:\s*inline-size/)
+  })
+
   test('block rows keep title and tag chips side by side down to 360px (core stacks below 600px)', () => {
     const row = rules(base).find((r) => r.selector === '.ls-block .block-row' && /flex-direction:\s*row/.test(r.body))
     assert.ok(row, 'no .ls-block .block-row { flex-direction: row } rule')
