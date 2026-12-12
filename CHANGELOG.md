@@ -4,6 +4,12 @@ All notable changes to this theme. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-11
+
+### Fixed
+
+- Tag tables on Logseq 2.0.4: scrolling sideways moved the whole page instead of the table, and the table toolbar (sort, filter, search, columns) slid out of place. The table now scrolls inside its own box again, as with the default theme.
+
 ## [1.1.1] - 2026-11-29
 
 ### Fixed
