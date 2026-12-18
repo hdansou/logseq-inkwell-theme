@@ -27,7 +27,7 @@ More variants (blue, monochrome) are planned; see [docs/DESIGN.md](docs/DESIGN.m
 
 **On iOS.** The mobile app does not load plugins, so use the custom.css route there: custom.css belongs to the graph and applies on every device that opens it.
 
-**Tweets.** Core shows `{{twitter …}}` embeds in a short scrolling box, and a stylesheet cannot size a cross-origin iframe to its content. The companion plugin [Inkwell Companion](https://github.com/hdansou/logseq-inkwell-companion) fits each tweet to its content; the theme itself runs no code and leaves tweets as core renders them.
+**Companion plugin.** The theme runs no code, so fixes a stylesheet can't make live in [Inkwell Companion](https://github.com/hdansou/logseq-inkwell-companion), a separate plugin on the Marketplace (desktop only; it works with any theme). It adds an Export button to tag and query tables (CSV, JSON, or rows for a spreadsheet) and fits `{{twitter …}}` embeds to their tweet: core shows them in a short scrolling box, and a stylesheet cannot size a cross-origin iframe. Without it, tweets stay as core renders them.
 
 **Fonts and network.** The fonts are downloaded from the jsDelivr CDN (pinned versions) the first time they are needed. Offline, or with the CDN blocked, text falls back to the system font. Optional on macOS: `brew install --cask font-cascadia-code-nf` installs the Nerd Font build of the code font, which the theme then uses in place of the downloaded one.
 
